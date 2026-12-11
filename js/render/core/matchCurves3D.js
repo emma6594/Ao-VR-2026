@@ -3,7 +3,7 @@
 import * as cg from "./cg.js";
 import { addGlyphs } from "./addGlyphs.js";
 
-function MatchCurves() {
+export function MatchCurves() {
    let NS = 100;
    let glyphs = [];
    let distance = (a,b) => Math.sqrt((a[0]-b[0])*(a[0]-b[0]) + (a[1]-b[1])*(a[1]-b[1]));
@@ -102,6 +102,15 @@ function MatchCurves() {
       }
       return dst;
    }
+
+   this.mirrorGlyphs = () => {
+      for (let k = 0 ; k < glyphs.length ; k++) {
+         let curves = glyphs[k].curves;
+         for (let i = 0 ; i < curves.length ; i++)
+         for (let n = 0 ; n < curves[i].length ; n++)
+            curves[i][n][0] *= -1;
+      }
+   }        
    
    this.glyph = k => glyphs[k];
    this.nGlyphs = () => glyphs.length;
@@ -235,6 +244,8 @@ function MatchCurves() {
 
    this.animate = (f, m, time, T) => {
       let src = f(time);
+      if (! src)
+         return null;
       m = cg.mMultiply(cg.mTranslate(T[0],T[1],T[2]),
           cg.mMultiply(cg.mScale(T[3],T[3],T[3]*cg.ease(2*time)), m));
       let dst = [];

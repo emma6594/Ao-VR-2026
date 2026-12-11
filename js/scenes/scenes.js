@@ -33,6 +33,11 @@ export default () => {
             { name: "textEdit"   , path: "./textEdit.js"   , public: true },
             { name: "textEdit2"  , path: "./textEdit2.js"  , public: true },
             { name: "myRoom"     ,path: "./myRoom.js"     , public: true},
+            { name: "ua"         , path: "./ua.js"         , public: true },
+            { name: "draw"       , path: "./draw.js"       , public: true },
+            { name: "strokes"    , path: "./strokes.js"    , public: true },
+            { name: "skylight"   , path: "./skylight.js"   , public: true },
+            { name: "clearSpace2", path: "./clearSpace2.js", public: true },
       ]
    };
 }
