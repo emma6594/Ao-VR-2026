@@ -38,8 +38,8 @@ export default () => {
             { name: "strokes"    , path: "./strokes.js"    , public: true },
             { name: "skylight"   , path: "./skylight.js"   , public: true },
             { name: "clearSpace2", path: "./clearSpace2.js", public: true },
-            { name: "test_ballet", path: "./test_ballet.js", public: true},
-            { name: "ballet_mocap", path: "./ballet_mocap.js", public: true},
+            { name: "ballet", path: "./ballet.js", public: true},
+      
       ]
    };
 }
