@@ -27,7 +27,7 @@ import * as cg from "../render/core/cg.js";
 const MODE = 'play';                      // 'record' or 'play' mode
 const SONG = '../../media/sound/carol.mp3';
 const SAVE_PATH = 'media/ballet/recording.json';
-const GHOST_DISTANCE = 2.5;
+const GHOST_DISTANCE = 3.0;
 
 const VIDEO = '../../media/ballet/dance.webm';
 const HEIGHT = 2.0;
@@ -346,9 +346,6 @@ export const init = async model => {
         }
         else if (percent >= 60){
             rating = 'Beautiful!';
-        }
-        else if (percent >= 40){
-            rating = 'Nice Work!';
         }
         finalText = percent + '%  ' + rating;
       }
